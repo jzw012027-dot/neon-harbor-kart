@@ -1,0 +1,3 @@
+// All sound synthesized with WebAudio: engine, pickup, boost, spin, fanfare.
+let ctx;export function beep(f,d=0.15,type='square',v=0.05){try{ctx??=new AudioContext();const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+d);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}catch{}}
+export const sfx={pickup:()=>{beep(880,.12);setTimeout(()=>beep(1320,.15),80)},boost:()=>beep(220,.45,'sawtooth',.07),spin:()=>beep(160,.4,'triangle',.08),lap:()=>{beep(660,.15);setTimeout(()=>beep(990,.2),120)},win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*140))};
